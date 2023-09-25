@@ -8,3 +8,8 @@ From now on I had to make the program more intelligent and random, so I created 
 
 I realized that the bumper wasn´t the optimal solution having a 180 grades laser, so I implemented it. In that way, the vacuum would never touch the wall.
 
+Then, by giving it some time, we had this:
+
+![image](https://github.com/arantxagb/RoboticaMovil/assets/92941311/6446c622-2f9b-427a-8ae6-c61687668bc5)
+
+
