@@ -10,6 +10,6 @@ I realized that the bumper wasn´t the optimal solution having a 180 grades lase
 
 Then, by giving it some time, we had this:
 
-![image](https://github.com/arantxagb/RoboticaMovil/assets/92941311/6446c622-2f9b-427a-8ae6-c61687668bc5)
+![image](https://github.com/arantxagb/RoboticaMovil/assets/92941311/5bf9aed4-a24d-4894-8fd0-e81b5da880b5)
 
 
