@@ -4,4 +4,4 @@ The first problem we have here is how to see where the red line is, which is the
 
 The first solution I programmed went horribly wrong. I tried to make an easy state machine with no controller yet but, as we can see in the video, was not a good solution:
 
-/home/arantxa/Videos/Screencasts/Screencast from 10-04-2023 06:28:34 PM.webm
+[Screencast from 10-04-2023 06:28:34 PM.webm](https://github.com/arantxagb/RoboticaMovil/assets/92941311/d0c9b274-9c34-4874-afd8-dabe7b389975)
