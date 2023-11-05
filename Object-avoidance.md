@@ -2,21 +2,21 @@ The main goal of this practice is to implement a navigation algorithm using VFF 
 
 VFF is a local navigation technique that generates two vectors from the robot (one for repulsion and another for attraction). These two vectors are added to obtain the resulting movement vector for the robot. If the robot is very close to an obstacle, the repulsion vector will be large, causing the robot to move away from it. Meanwhile, the attraction vector will indicate the direction in which the robot should move to reach the next target.
 
-The first thing I did was to research how to extract the repulsion vector using the laser. For this, I used two functions that had already been provided to us: parse_laser_data and laser_vector. With these, I obtained a vector that represented the sum of the repulsion forces from all obstacles.
+To begin, I researched methods for extracting the repulsion vector using the laser. I utilized two provided functions, 'parse_laser_data' and 'laser_vector', to compute a vector representing the aggregate repulsion forces from all obstacles.
 
 ```
 medidas= parse_laser_data()
 fuerza_repulsiva= laser_vector(medidas)
 ```
 
-Having the repulsion force, I then had to work on the attractive force. For this, I first took the next target point on the map and used the function absolute2relative to determine the direction in which the car should actually move. I also had to put a distance to the target from where I decided the target was reached. The distance to the target chosen was 1.5. If the car is in less than 1.5 meters to the target, it calculates the attractive force of the next target.
+After obtaining the repulsion force, I focused on calculating the attractive force. Initially, I identified the subsequent target point on the map and employed the 'absolute2relative' function to ascertain the direction the car should move. I also determined a target distance of 1.5 meters, considering the target reached if the car is within this range.
 
 ```
 target_abs = [currentTarget.getPose().x, currentTarget.getPose().y]
 target_rel = absolute2relative(target_abs[0], target_abs[1], car_x, car_y, car_yaw)
 ```
 
-Furthermore, I wanted to set limits on how large the forces could be, so I created a function called escalate_vector that was dedicated to ensuring they stayed below a certain limit. This way, my car wouldn't accelerate to a speed of, for example, 100m/s when the next target was far away.
+To control the magnitude of the forces, I developed an 'escalate_force' function to ensure they remained within a specific limit. This was essential to prevent the car from accelerating excessively, particularly when the next target was at a considerable distance.
 
 ```
 def escalate_force(force, escalar, limite):
@@ -25,23 +25,21 @@ def escalate_force(force, escalar, limite):
     return force
 ```
 
-On the next step, the two forces are added to obtain the resulting force, though with different weights, for example, giving much more importance to the repulsive force for the velocity W. In that way, we can ensure that the car will heed the necessary force.
+Subsequently, I combined the two forces, assigning different weights to each. For example, I accorded greater significance to the repulsive force for the velocity W. This approach ensures that the car responds appropriately to the required force.
 
 ```
 fuerza_resultante_x = 0.95 * fuerza_repulsiva_x + fuerza_atractiva_x
 fuerza_resultante_y = 1.5 * fuerza_repulsiva_y + 0.15 * fuerza_atractiva_y
 ```
 
-To add some velocity, I implemented the option that if the repulsive force is smaller than a previously calculated number, the resulting force is multiplied by 3.
+Furthermore, to introduce additional velocity, I incorporated a condition that multiplies the resultant force by 3 if the repulsive force is below a pre-defined threshold. This enables the car to accelerate when there is a straightforward path ahead.
 
 ```
 if (abs(fuerza_repulsiva_x) < 0.29) and (abs(fuerza_repulsiva_y) < 0.09):
       fuerza_resultante_x = fuerza_resultante_x * 3
 ```
 
-In that way, in the moments where the only thing the car has to do is to go forward, it will go faster.
-
-At the same time, if the repulsive and attractive forces are the same, the car will stop. For that, I implemented a way to force the forces to change:
+Simultaneously, if the repulsive and attractive forces are equal, I implemented a mechanism to alter the forces, resulting in the car not coming to a halt:
 
 ```
 if (fuerza_resultante_x < 0.1):
