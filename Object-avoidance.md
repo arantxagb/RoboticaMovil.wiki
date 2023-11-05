@@ -4,7 +4,7 @@ VFF is a local navigation technique that generates two vectors from the robot (o
 
 The first thing I did was to research how to extract the repulsion vector using the laser. For this, I used two functions that had already been provided to us: parse_laser_data and laser_vector. With these, I obtained a vector that represented the sum of the repulsion forces from all obstacles.
 
-Having the repulsion force, I then had to work on the attractive force. For this, I first took the next target point on the map and used the function absolute2relative to determine the direction in which the car should actually move.
+Having the repulsion force, I then had to work on the attractive force. For this, I first took the next target point on the map and used the function absolute2relative to determine the direction in which the car should actually move. I also had to put a distance to the target from where I decided the target was reached. The distance to the target chosen was 1.5. If the car is in less than 1.5 meters to the target, it calculates the attractive force of the next target.
 
 Furthermore, I wanted to set limits on how large the forces could be, so I created a function called escalate_vector that was dedicated to ensuring they stayed below a certain limit. This way, my car wouldn't accelerate to a speed of, for example, 100m/s when the next target was far away.
 
