@@ -9,3 +9,5 @@ Having the repulsion force, I then had to work on the attractive force. For this
 Furthermore, I wanted to set limits on how large the forces could be, so I created a function called escalate_vector that was dedicated to ensuring they stayed below a certain limit. This way, my car wouldn't accelerate to a speed of, for example, 100m/s when the next target was far away.
 
 Finally, the two forces are added to obtain the resulting force, though with different weights, for example, giving much more importance to the repulsive force for the velocity W.
+
+[Screencast from 05-11-23 12:19:35.webm](https://github.com/arantxagb/RoboticaMovil/assets/92941311/e3f7b839-f837-47dc-ae61-3f173750efa0)
