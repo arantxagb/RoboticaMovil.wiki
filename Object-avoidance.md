@@ -8,6 +8,13 @@ Having the repulsion force, I then had to work on the attractive force. For this
 
 Furthermore, I wanted to set limits on how large the forces could be, so I created a function called escalate_vector that was dedicated to ensuring they stayed below a certain limit. This way, my car wouldn't accelerate to a speed of, for example, 100m/s when the next target was far away.
 
-Finally, the two forces are added to obtain the resulting force, though with different weights, for example, giving much more importance to the repulsive force for the velocity W.
+On the next step, the two forces are added to obtain the resulting force, though with different weights, for example, giving much more importance to the repulsive force for the velocity W. In that way, we can ensure that the car will heed the necessary force.
+
+To add some velocity, I implemented an option that if the repulsive force is smaller than a previously calculated number, the resulting force is multiplied by 3.
+
+´´´
+if (abs(fuerza_repulsiva_x) < 0.29) and (abs(fuerza_repulsiva_y) < 0.09):
+      fuerza_resultante_x = fuerza_resultante_x * 3
+´´´
 
 [Screencast from 05-11-23 12:19:35.webm](https://github.com/arantxagb/RoboticaMovil/assets/92941311/e3f7b839-f837-47dc-ae61-3f173750efa0)
