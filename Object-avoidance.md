@@ -9,6 +9,22 @@ medidas= parse_laser_data()
 fuerza_repulsiva= laser_vector(medidas)
 ```
 
+I also enhanced the magnitude of the repulsion as the car approached an obstacle. I achieved this by multiplying the repulsive vector by (1 / distance), ensuring that the repulsion grew stronger as the car got closer to the obstacle.
+
+```
+def laser_vector(laser):
+    laser_vectorized = []
+    for d,a in laser:
+        # (4.2.1) laser into GUI reference system
+        x =  (1 / d) * math.cos(a) * -1
+        y = (1 / d) * math.sin(a) * -1
+        v = (x,y)
+        laser_vectorized += [v]
+
+    laser_mean = np.mean(laser_vectorized, axis=0)
+    return laser_mean
+```
+
 After obtaining the repulsion force, I focused on calculating the attractive force. Initially, I identified the subsequent target point on the map and employed the 'absolute2relative' function to ascertain the direction the car should move. I also determined a target distance of 1.5 meters, considering the target reached if the car is within this range.
 
 ```
@@ -47,6 +63,6 @@ if (fuerza_resultante_x < 0.1):
         HAL.setW(1)
 ```
 
-With all that together, now we have a demostration about how our car moves:
+With all of the information above, we can now provide a demonstration of our car’s movement:
 
 [Screencast from 05-11-23 12:19:35.webm](https://github.com/arantxagb/RoboticaMovil/assets/92941311/e3f7b839-f837-47dc-ae61-3f173750efa0)
