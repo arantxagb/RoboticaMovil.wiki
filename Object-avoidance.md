@@ -5,8 +5,8 @@ VFF is a local navigation technique that generates two vectors from the robot (o
 To begin, I researched methods for extracting the repulsion vector using the laser. I utilized two provided functions, 'parse_laser_data' and 'laser_vector', to compute a vector representing the aggregate repulsion forces from all obstacles.
 
 ```
-medidas= parse_laser_data()
-fuerza_repulsiva= laser_vector(medidas)
+measures = parse_laser_data() 
+repulsive_force = laser_vector(measures)
 ```
 
 I also enhanced the magnitude of the repulsion as the car approached an obstacle. I achieved this by multiplying the repulsive vector by (1 / distance), ensuring that the repulsion grew stronger as the car got closer to the obstacle.
@@ -35,32 +35,32 @@ target_rel = absolute2relative(target_abs[0], target_abs[1], car_x, car_y, car_y
 To control the magnitude of the forces, I developed an 'escalate_force' function to ensure they remained within a specific limit. This was essential to prevent the car from accelerating excessively, particularly when the next target was at a considerable distance.
 
 ```
-def escalate_force(force, escalar, limite):
-    while(abs(force) > limite):
-        force = force * escalar
+def escalate_force(force, scalar, limit): 
+    while(abs(force) > limit):
+        force = force * scalar
     return force
 ```
 
 Subsequently, I combined the two forces, assigning different weights to each. For example, I accorded greater significance to the repulsive force for the velocity W. This approach ensures that the car responds appropriately to the required force.
 
 ```
-fuerza_resultante_x = 0.95 * fuerza_repulsiva_x + fuerza_atractiva_x
-fuerza_resultante_y = 1.5 * fuerza_repulsiva_y + 0.15 * fuerza_atractiva_y
+resultant_force_x = 0.95 * repulsive_force_x + attractive_force_x 
+resultant_force_y = 1.5 * repulsive_force_y + 0.15 * attractive_force_y
 ```
 
 Furthermore, to introduce additional velocity, I incorporated a condition that multiplies the resultant force by 3 if the repulsive force is below a pre-defined threshold. This enables the car to accelerate when there is a straightforward path ahead.
 
 ```
-if (abs(fuerza_repulsiva_x) < 0.29) and (abs(fuerza_repulsiva_y) < 0.09):
-      fuerza_resultante_x = fuerza_resultante_x * 3
+if (abs(repulsive_force_x) < 0.29) and (abs(repulsive_force_y) < 0.09): 
+  resultant_force_x = resultant_force_x * 3
 ```
 
 Simultaneously, if the repulsive and attractive forces are equal, I implemented a mechanism to alter the forces, resulting in the car not coming to a halt:
 
 ```
-if (fuerza_resultante_x < 0.1):
-        HAL.setV(2)
-        HAL.setW(1)
+if (resultant_force_x < 0.1): 
+    HAL.setV(2)
+    HAL.setW(1)
 ```
 
 With all of the information above, we can now provide a demonstration of our car’s movement:
