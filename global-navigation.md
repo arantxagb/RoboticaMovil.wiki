@@ -6,3 +6,4 @@ La planificación por descenso del gradiente es un método utilizado en la naveg
 
 ## Programación
 
+![image](https://github.com/arantxagb/RoboticaMovil/assets/92941311/eb6fa3ae-ba76-4696-987c-94f0c1effaf6)
