@@ -1,10 +1,10 @@
-##Introduction
+## Introduction
 
 In this practice, we will be programming an autonomous car to reach a pre-selected destination. To achieve this, we will be using gradient descent planning.
 
 Gradient descent planning is a method used in global navigation, where the goal is to generate an efficient route from the starting point to the destination in the presence of obstacles. In this approach, a field is created at the destination's position and propagated like a wave through space, avoiding obstacles. The presence of obstacles increases the value of the field in their proximity. The propagation of this field stops upon reaching the starting point. Subsequently, navigation is performed by following the gradient of this field, meaning the robot approaches the destination while staying away from obstacles, using the field information to determine the optimal direction and avoid collisions. This approach aims to optimize the global trajectory by utilizing the gradient information of the field generated based on the destination and environmental obstacles.
 
-##Programming
+## Programming
 
 The goal was to create a map that transitions progressively from white to black from the original car's coordinates to the target. Additionally, the walls should have a slight incline to prevent the car from moving towards them. We have achieved this:
 
