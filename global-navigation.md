@@ -1,5 +1,8 @@
-[Screencast from 20-11-23 09:50:31.webm](https://github.com/arantxagb/RoboticaMovil/assets/92941311/12333966-e993-49c9-bf91-42b6371aeeda)
+## Introducción
 
-[Screencast from 20-11-23 10:20:11.webm](https://github.com/arantxagb/RoboticaMovil/assets/92941311/76e18831-1f48-488d-ac46-331bb6663243)
+En esta practica estaremos programando un coche autónomo para llegar a un destino elegido previamente. Para ello, usaremos la planificacion por descenso de gradiente.
 
-[Screencast from 20-11-23 10:29:49.webm](https://github.com/arantxagb/RoboticaMovil/assets/92941311/37da0dbc-8a11-4839-ba1f-a747f8e37ca8)
+La planificación por descenso del gradiente es un método utilizado en la navegación global, donde se busca generar una ruta eficiente desde el punto de partida hasta el destino en presencia de obstáculos. En este enfoque, se crea un campo en la posición del destino y se propaga como una onda a lo largo del espacio, evitando atravesar obstáculos. La presencia de obstáculos aumenta el valor del campo en su cercanía. La propagación de este campo se detiene al llegar al punto de partida. Posteriormente, la navegación se realiza siguiendo el gradiente de este campo, lo que significa que el robot se acerca al destino mientras se mantiene alejado de los obstáculos, utilizando la información del campo para determinar la dirección óptima y evitar colisiones. Este enfoque busca optimizar la trayectoria global al utilizar la información del gradiente del campo generado en función del destino y los obstáculos del entorno.
+
+## Programación
+
