@@ -1,12 +1,14 @@
-Today we will be programming a basic vacuum cleaner, with its principal problem, which is that it doesn´t know where it is. What a human problem! 
+Today, we are tasked with programming a basic vacuum cleaner that faces a fundamental challenge—it lacks the ability to determine its location. Due to this limitation, traditional route planning becomes impossible. To address this issue, I initially opted for a straightforward approach, wherein the vacuum cleaner would receive information from its bumper and retreat whenever it collided with a wall. Surprisingly, this method proved effective, yet it lacked the robustness required for a comprehensive solution. Subsequently, I explored alternative strategies.
 
-At first, I wanted to make de program as easy as possible, so I started by reciving the info of the bumper, and going back everytime it collided with a wall. This, surprisingly, did very well. But it wasn´t a robust solution for the problem, so I searched for other options.
+At this juncture, I decided to implement a basic state machine with just two states: "forward" and "turn." If the vacuum cleaner encountered a wall, it would transition to the "turn" state before reverting to the "forward" state.
 
-At this point I decided to implement a state machine, but with only two states: forward and turn. In this case, if the vacuum cleaner bumped into a wall, it would made a turn and go back to state forward.
+To introduce a degree of intelligence and randomness into the program, I introduced an "emergency" state and made the "turn" state random. If the vacuum cleaner, through random turns, failed to identify a viable route, it would enter the "emergency" state, causing the machine to turn slowly until a potential route was identified.
 
-From now on I had to make the program more intelligent and random, so I created the emergency state and made the turn state to be random. If, by doing random turns, the vacuum couldn´t find a possible route, it would go to an emergency state that made the machine turn slowly until a possible route was found.
+Recognizing the limitations of relying solely on bumpers, I upgraded the system by incorporating a 180-degree laser, ensuring that the vacuum cleaner would never physically touch the wall.
 
-I realized that the bumper wasn´t the optimal solution having a 180 grades laser, so I implemented it. In that way, the vacuum would never touch the wall.
+A final challenge emerged: the risk of the vacuum cleaner stopping near a wall and potentially scratching itself during rotation. Such damage would be unacceptable for a commercial vacuum. To mitigate this, I introduced an additional state to the state machine: "backward." The vacuum enters this state whenever it senses an obstacle, bringing it to a halt and preventing any potential damage.
+
+In summary, the vacuum cleaner now navigates intelligently by combining information from bumpers and lasers, implementing a state machine with states such as "forward," "turn," and "emergency," and including a protective "backward" state to prevent potential damage near walls.
 
 Then, by giving it some time, we had this:
 
