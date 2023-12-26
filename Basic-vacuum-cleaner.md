@@ -10,6 +10,10 @@ A final challenge emerged: the risk of the vacuum cleaner stopping near a wall a
 
 In summary, the vacuum cleaner now navigates intelligently by combining information from bumpers and lasers, implementing a state machine with states such as "forward," "turn," and "emergency," and including a protective "backward" state to prevent potential damage near walls.
 
+The state machine can be seen like this:
+
+![Untitled](https://github.com/arantxagb/RoboticaMovil/assets/92941311/4394d9ed-e3dd-4bbe-8240-8d4240e87ae9)
+
 Then, by giving it some time, we had this:
 
 ![image](https://github.com/arantxagb/RoboticaMovil/assets/92941311/5bf9aed4-a24d-4894-8fd0-e81b5da880b5)
