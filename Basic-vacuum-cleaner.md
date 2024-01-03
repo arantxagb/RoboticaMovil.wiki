@@ -16,6 +16,8 @@ The state machine can be seen like this:
 
 Then, by giving it some time, we had this:
 
+(Video antiguo, unibotics está caído y no puedo probarlo)
+
 ![image](https://github.com/arantxagb/RoboticaMovil/assets/92941311/5bf9aed4-a24d-4894-8fd0-e81b5da880b5)
 
 
