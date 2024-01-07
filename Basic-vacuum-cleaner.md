@@ -1,23 +1,42 @@
-Today, we are tasked with programming a basic vacuum cleaner that faces a fundamental challenge—it lacks the ability to determine its location. Due to this limitation, traditional route planning becomes impossible. To address this issue, I initially opted for a straightforward approach, wherein the vacuum cleaner would receive information from its bumper and retreat whenever it collided with a wall. Surprisingly, this method proved effective, yet it lacked the robustness required for a comprehensive solution. Subsequently, I explored alternative strategies.
+# Robotic Vacuum Cleaner: Intelligent Navigation
 
-At this juncture, I decided to implement a basic state machine with just two states: "forward" and "turn." If the vacuum cleaner encountered a wall, it would transition to the "turn" state before reverting to the "forward" state.
+## Initial Challenge: Lack of Location Awareness
 
-To introduce a degree of intelligence and randomness into the program, I introduced an "emergency" state and made the "turn" state random. If the vacuum cleaner, through random turns, failed to identify a viable route, it would enter the "emergency" state, causing the machine to turn slowly until a potential route was identified.
+In our quest to create a basic yet efficient vacuum cleaner, we faced a fundamental challenge—no ability to determine its location. The traditional route planning approach proved impractical, leading us to explore innovative solutions.
 
-Recognizing the limitations of relying solely on bumpers, I upgraded the system by incorporating a 180-degree laser, ensuring that the vacuum cleaner would never physically touch the wall.
+## Bumper-Based Navigation
 
-A final challenge emerged: the risk of the vacuum cleaner stopping near a wall and potentially scratching itself during rotation. Such damage would be unacceptable for a commercial vacuum. To mitigate this, I introduced an additional state to the state machine: "backward." The vacuum enters this state whenever it senses an obstacle, bringing it to a halt and preventing any potential damage.
+The first attempt involved utilizing information from bumpers, causing the vacuum cleaner to retreat upon collision with a wall. Although effective, this method lacked robustness.
 
-In summary, the vacuum cleaner now navigates intelligently by combining information from bumpers and lasers, implementing a state machine with states such as "forward," "turn," and "emergency," and including a protective "backward" state to prevent potential damage near walls.
+## State Machine Integration
 
-The state machine can be seen like this:
+To enhance navigation, we implemented a basic state machine with "forward" and "turn" states. Upon encountering a wall, the vacuum cleaner transitions to the "turn" state before resuming forward movement.
 
-![Untitled](https://github.com/arantxagb/RoboticaMovil/assets/92941311/4394d9ed-e3dd-4bbe-8240-8d4240e87ae9)
+## Adding Intelligence and Randomness
 
-Then, by giving it some time, we had this:
+To introduce variability, an "emergency" state and random turns during the "turn" state were incorporated. If no viable route was identified, the vacuum cleaner entered the "emergency" state, turning slowly until a potential route was found.
 
-![image](https://github.com/arantxagb/RoboticaMovil/assets/92941311/5bf9aed4-a24d-4894-8fd0-e81b5da880b5)
+## Laser Upgrade for Precise Navigation
 
-[Screencast from 07-01-24 10:55:11.webm](https://github.com/arantxagb/RoboticaMovil/assets/92941311/c9a307c1-8f6f-44d8-ae70-d32121ed67a5)
+Acknowledging the limitations of bumpers, we upgraded the system by adding a 180-degree laser. This ensured the vacuum cleaner never physically touched the wall, enhancing overall navigation.
 
+## Protective "Backward" State
 
+A crucial challenge surfaced: potential damage near walls during rotation. To address this, we introduced a protective "backward" state. The vacuum enters this state upon sensing an obstacle, preventing any potential damage.
+
+## The Intelligent State Machine
+
+The state machine now includes "forward," "turn," "emergency," and "backward" states, providing a comprehensive solution to navigate effectively and avoid collisions.
+
+## Evolution in Action
+
+Over time, the vacuum cleaner evolved, combining information from bumpers and lasers. The intelligent state machine, with its dynamic states, showcased a robust and efficient navigation system.
+
+**View the State Machine:**
+![State Machine](https://github.com/arantxagb/RoboticaMovil/assets/92941311/4394d9ed-e3dd-4bbe-8240-8d4240e87ae9)
+
+**Snapshot of Evolution:**
+![Evolution](https://github.com/arantxagb/RoboticaMovil/assets/92941311/5bf9aed4-a24d-4894-8fd0-e81b5da880b5)
+
+**Watch the Evolution in Action:**
+[Screencast](https://github.com/arantxagb/RoboticaMovil/assets/92941311/c9a307c1-8f6f-44d8-ae70-d32121ed67a5)
