@@ -26,7 +26,7 @@ Monte Carlo Localization, often referred to as Particle Filter, is a probabilist
 
 Monte Carlo Localization is particularly valuable in scenarios with high uncertainty and dynamic environments. It finds applications in robotics, specifically in real-time position estimation for mobile robots navigating unknown or changing surroundings.
 
-## Implementation
+## Demostration
 
 https://github.com/arantxagb/RoboticaMovil/assets/92941311/4336296e-04a8-4ab2-8390-622ece4751c8
 
