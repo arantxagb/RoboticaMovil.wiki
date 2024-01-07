@@ -17,6 +17,7 @@ The state machine can be seen like this:
 Then, by giving it some time, we had this:
 
 ![image](https://github.com/arantxagb/RoboticaMovil/assets/92941311/5bf9aed4-a24d-4894-8fd0-e81b5da880b5)
+
 [Screencast from 07-01-24 10:55:11.webm](https://github.com/arantxagb/RoboticaMovil/assets/92941311/c9a307c1-8f6f-44d8-ae70-d32121ed67a5)
 
 
