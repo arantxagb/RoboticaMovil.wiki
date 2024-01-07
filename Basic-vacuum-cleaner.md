@@ -4,27 +4,27 @@
 
 In our quest to create a basic yet efficient vacuum cleaner, we faced a fundamental challenge—no ability to determine its location. The traditional route planning approach proved impractical, leading us to explore innovative solutions.
 
-** Bumper-Based Navigation**
+**Bumper-Based Navigation**
 
 The first attempt involved utilizing information from bumpers, causing the vacuum cleaner to retreat upon collision with a wall. Although effective, this method lacked robustness.
 
-** State Machine Integration**
+**State Machine Integration**
 
 To enhance navigation, we implemented a basic state machine with "forward" and "turn" states. Upon encountering a wall, the vacuum cleaner transitions to the "turn" state before resuming forward movement.
 
-** Adding Intelligence and Randomness**
+**Adding Intelligence and Randomness**
 
 To introduce variability, an "emergency" state and random turns during the "turn" state were incorporated. If no viable route was identified, the vacuum cleaner entered the "emergency" state, turning slowly until a potential route was found.
 
-** Laser Upgrade for Precise Navigation**
+**Laser Upgrade for Precise Navigation**
 
 Acknowledging the limitations of bumpers, we upgraded the system by adding a 180-degree laser. This ensured the vacuum cleaner never physically touched the wall, enhancing overall navigation.
 
-** Protective "Backward" State**
+**Protective "Backward" State**
 
 A crucial challenge surfaced: potential damage near walls during rotation. To address this, we introduced a protective "backward" state. The vacuum enters this state upon sensing an obstacle, preventing any potential damage.
 
-** Conclusion**
+**Conclusion**
 
 The state machine now includes "forward," "turn," "emergency," and "backward" states, providing a comprehensive solution to navigate effectively and avoid collisions.
 
