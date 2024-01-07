@@ -32,7 +32,5 @@ https://github.com/arantxagb/RoboticaMovil/assets/92941311/4336296e-04a8-4ab2-83
 
 ![Screenshot from 2024-01-04 13-12-25](https://github.com/arantxagb/RoboticaMovil/assets/92941311/2d0f42cb-a856-4bc3-8466-e114f00c5135)
 ![Screenshot from 2024-01-04 13-12-43](https://github.com/arantxagb/RoboticaMovil/assets/92941311/efe5990a-99fe-4e34-8d70-93fcd9420bd3)
-
 ![Screenshot from 2024-01-04 13-13-08](https://github.com/arantxagb/RoboticaMovil/assets/92941311/d0c1eb80-dfa6-4ffd-9ff4-3219cafcd71e)
-
 ![Screenshot from 2024-01-04 13-13-17](https://github.com/arantxagb/RoboticaMovil/assets/92941311/52a321e4-c599-439f-8a2a-2bf3298f5729)
