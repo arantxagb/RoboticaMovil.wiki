@@ -1,6 +1,6 @@
 # Robotic Vacuum Cleaner: Intelligent Navigation
 
-** Initial Challenge: Lack of Location Awareness**
+**Initial Challenge: Lack of Location Awareness**
 
 In our quest to create a basic yet efficient vacuum cleaner, we faced a fundamental challenge—no ability to determine its location. The traditional route planning approach proved impractical, leading us to explore innovative solutions.
 
